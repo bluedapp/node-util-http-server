@@ -4,6 +4,14 @@
 npx install-peerdeps @blued-core/http-server-base
 ```
 
+## 依赖与兼容性基线（0.6.6 起）
+
+- 运行环境保持 Node.js `12.22.x` 兼容。
+- `routing-controllers` 固定 `0.10.2`：从 0.8 起 `class-validator` / `class-transformer` 变为 peerDependency，避免依赖树里再出现 `class-validator@0.8.x`（CVE-2019-18413）。
+- `class-validator` 固定 `^0.14.4`、`class-transformer` 固定 `^0.5.1`，与 `routing-controllers@0.10.2` 的 peer 范围一致，`npm@6` / `npm@8+` 均可直接安装。
+- `@koa/multer` 固定 `3.0.2`：`3.1.0` 的 engines 要求 Node >= 14。
+- 对外 API 不变，消费方按 `^0.6.5` 升级即可，无需改代码。
+
 ## 使用方式
 
 ```typescript
